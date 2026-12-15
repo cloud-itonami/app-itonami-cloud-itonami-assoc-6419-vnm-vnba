@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-assoc-6419-vnm-vnba
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.vnbaindustryrulecatalog.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-assoc-6419-vnm-vnba")
+  (:iri-base "https://itonami.cloud/ns/vnba-industry-rule-catalog#")
+
+  (class :vnba-industry-rule-catalog/IndustryRule
+    (:extends [:kotoba/Resource])
+    (:implements [:vnba-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :vnba-industry-rule-catalog/ruleId)
+    (:required [:vnba-industry-rule-catalog/ruleId :vnba-industry-rule-catalog/ruleCode :vnba-industry-rule-catalog/ruleTitle :vnba-industry-rule-catalog/ruleCategory :vnba-industry-rule-catalog/effectiveDate :vnba-industry-rule-catalog/revisionCount :vnba-industry-rule-catalog/isActive :vnba-industry-rule-catalog/frameworkId])
+    (:invariant "An IndustryRule can only be created or modified by an actor whose role is RuleAuthority.")
+    (:meaning "Establishes that only the VNBA secretariat may create or amend IndustryRule instances."))
+
+  (class :vnba-industry-rule-catalog/MemberInstitution
+    (:extends [:kotoba/Resource])
+    (:implements [:vnba-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :vnba-industry-rule-catalog/institutionId)
+    (:required [:vnba-industry-rule-catalog/institutionId :vnba-industry-rule-catalog/institutionName :vnba-industry-rule-catalog/institutionType :vnba-industry-rule-catalog/membershipDate :vnba-industry-rule-catalog/membershipStatus :vnba-industry-rule-catalog/complianceScore :vnba-industry-rule-catalog/ruleId])
+    (:invariant "No AuditLedgerEntry may be deleted or modified after creation; ledgerHash must match the canonical serialization.")
+    (:meaning "Guarantees that AuditLedgerEntry records are append-only and tamper-evident."))
+
+  (class :vnba-industry-rule-catalog/ComplianceFact
+    (:extends [:kotoba/Resource])
+    (:implements [:vnba-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :vnba-industry-rule-catalog/factId)
+    (:required [:vnba-industry-rule-catalog/factId :vnba-industry-rule-catalog/factSource :vnba-industry-rule-catalog/factTimestamp :vnba-industry-rule-catalog/factContent :vnba-industry-rule-catalog/isVerified :vnba-industry-rule-catalog/severityLevel :vnba-industry-rule-catalog/institutionId])
+    (:invariant "A ComplianceFact may only have isVerified set to true by an authorized verifier, and once verified it cannot be reverted.")
+    (:meaning "Controls the transition of ComplianceFact from unverified to verified state."))
+
+  (class :vnba-industry-rule-catalog/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:vnba-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :vnba-industry-rule-catalog/ledgerEntryId)
+    (:required [:vnba-industry-rule-catalog/ledgerEntryId :vnba-industry-rule-catalog/ledgerTimestamp :vnba-industry-rule-catalog/ledgerActor :vnba-industry-rule-catalog/ledgerActionType :vnba-industry-rule-catalog/ledgerHash :vnba-industry-rule-catalog/ledgerChainIndex :vnba-industry-rule-catalog/factId])
+    (:invariant "Membership status transitions must follow: active→suspended→revoked or active→revoked; revoked is terminal.")
+    (:meaning "Enforces valid state transitions for MemberInstitution membership status."))
+
+  (class :vnba-industry-rule-catalog/RegulatoryFramework
+    (:extends [:kotoba/Resource])
+    (:implements [:vnba-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :vnba-industry-rule-catalog/frameworkId)
+    (:required [:vnba-industry-rule-catalog/frameworkId :vnba-industry-rule-catalog/frameworkName :vnba-industry-rule-catalog/isicCode :vnba-industry-rule-catalog/iso3166Code :vnba-industry-rule-catalog/issuingAuthority :vnba-industry-rule-catalog/lastUpdated])
+    (:invariant "At most one RuleRevision for a given parentRule may have isSuperseded set to false.")
+    (:meaning "Ensures that only one RuleRevision per IndustryRule is active at any time."))
+
+  (class :vnba-industry-rule-catalog/RuleRevision
+    (:extends [:kotoba/Resource])
+    (:implements [:vnba-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :vnba-industry-rule-catalog/revisionId)
+    (:required [:vnba-industry-rule-catalog/revisionId :vnba-industry-rule-catalog/revisionNumber :vnba-industry-rule-catalog/revisionDate :vnba-industry-rule-catalog/revisionSummary :vnba-industry-rule-catalog/isSuperseded :vnba-industry-rule-catalog/ruleId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A specific revision or amendment to an industry rule, tracked for version history."))
+
+  (relation :vnba-industry-rule-catalog/ruleAppliesToInstitution
+    (:from :vnba-industry-rule-catalog/IndustryRule)
+    (:to :vnba-industry-rule-catalog/MemberInstitution)
+    (:foreign-key :vnba-industry-rule-catalog/ruleId))
+
+  (relation :vnba-industry-rule-catalog/institutionGeneratesFact
+    (:from :vnba-industry-rule-catalog/MemberInstitution)
+    (:to :vnba-industry-rule-catalog/ComplianceFact)
+    (:foreign-key :vnba-industry-rule-catalog/institutionId))
+
+  (relation :vnba-industry-rule-catalog/factRecordedInLedger
+    (:from :vnba-industry-rule-catalog/ComplianceFact)
+    (:to :vnba-industry-rule-catalog/AuditLedgerEntry)
+    (:foreign-key :vnba-industry-rule-catalog/factId))
+
+  (relation :vnba-industry-rule-catalog/frameworkGovernsRule
+    (:from :vnba-industry-rule-catalog/RegulatoryFramework)
+    (:to :vnba-industry-rule-catalog/IndustryRule)
+    (:foreign-key :vnba-industry-rule-catalog/frameworkId))
+
+  (relation :vnba-industry-rule-catalog/ruleHasRevision
+    (:from :vnba-industry-rule-catalog/IndustryRule)
+    (:to :vnba-industry-rule-catalog/RuleRevision)
+    (:foreign-key :vnba-industry-rule-catalog/ruleId))
+
+  (action :vnba-industry-rule-catalog/register-industry-rule
+    (:target :vnba-industry-rule-catalog/IndustryRule)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new VNBA industry rule into the catalog with initial metadata and effective date."))
+
+  (action :vnba-industry-rule-catalog/verify-compliance-fact
+    (:target :vnba-industry-rule-catalog/ComplianceFact)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a compliance fact as independently verified by an authorized auditor."))
+
+  (action :vnba-industry-rule-catalog/append-audit-ledger-entry
+    (:target :vnba-industry-rule-catalog/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends a new immutable entry to the audit ledger chain with hash verification."))
+
+  (action :vnba-industry-rule-catalog/update-member-status
+    (:target :vnba-industry-rule-catalog/MemberInstitution)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Changes the membership status of an institution (active, suspended, or revoked)."))
+
+  (action :vnba-industry-rule-catalog/publish-rule-revision
+    (:target :vnba-industry-rule-catalog/RuleRevision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Publishes a new revision of an existing industry rule and optionally supersedes the prior version."))
+
+)
