@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { IndustryRule } from './IndustryRule.js';
-import type { ComplianceFact } from './ComplianceFact.js';
+import type { Assoc6419VnmVnbaConceptNode } from './Assoc6419VnmVnbaConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,40 +15,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace MemberInstitution {
+export namespace Assoc6419VnmVnbaCrosswalkEdge {
   export type PropertyKeys =
-    | 'complianceScore'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'institutionId'
-    | 'institutionName'
-    | 'institutionType'
-    | 'membershipDate'
-    | 'membershipStatus'
-    | 'ruleId'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly complianceFacts: ComplianceFact.ObjectSet;
-    readonly subjectInstitutions: $SingleLinkAccessor<IndustryRule>;
+    readonly sourceConcept: $SingleLinkAccessor<Assoc6419VnmVnbaConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ComplianceScore'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly complianceScore: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -71,39 +82,33 @@ export namespace MemberInstitution {
     /**
      *   property status: active
      *
-     *   display name: 'InstitutionId'
+     *   display name: 'MappingRelation'
      */
-    readonly institutionId: $PropType['string'];
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'InstitutionName'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly institutionName: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'InstitutionType'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly institutionType: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MembershipDate'
+     *   display name: 'TargetConceptCode'
      */
-    readonly membershipDate: $PropType['timestamp'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MembershipStatus'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly membershipStatus: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'RuleId'
-     */
-    readonly ruleId: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -119,35 +124,38 @@ export namespace MemberInstitution {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<MemberInstitution, MemberInstitution.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<
+    Assoc6419VnmVnbaCrosswalkEdge,
+    Assoc6419VnmVnbaCrosswalkEdge.ObjectSet
+  > {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MemberInstitution.Props = keyof MemberInstitution.Props,
-  > = $Osdk.Instance<MemberInstitution, OPTIONS, K>;
+    K extends keyof Assoc6419VnmVnbaCrosswalkEdge.Props = keyof Assoc6419VnmVnbaCrosswalkEdge.Props,
+  > = $Osdk.Instance<Assoc6419VnmVnbaCrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MemberInstitution.Props = keyof MemberInstitution.Props,
+    K extends keyof Assoc6419VnmVnbaCrosswalkEdge.Props = keyof Assoc6419VnmVnbaCrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface MemberInstitution extends $ObjectTypeDefinition {
+export interface Assoc6419VnmVnbaCrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'MemberInstitution';
-  primaryKeyApiName: 'institutionId';
+  apiName: 'Assoc6419VnmVnbaCrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: MemberInstitution.ObjectSet;
-    props: MemberInstitution.Props;
-    linksType: MemberInstitution.Links;
-    strictProps: MemberInstitution.StrictProps;
-    requiredProps: 'institutionId';
-    apiName: 'MemberInstitution';
-    description: 'A banking or financial institution that is a member of the VNBA.';
-    displayName: 'Member Institution';
+    objectSet: Assoc6419VnmVnbaCrosswalkEdge.ObjectSet;
+    props: Assoc6419VnmVnbaCrosswalkEdge.Props;
+    linksType: Assoc6419VnmVnbaCrosswalkEdge.Links;
+    strictProps: Assoc6419VnmVnbaCrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Assoc6419VnmVnbaCrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ASSOC-6419-VNM-VNBA concepts to external registries.';
+    displayName: 'ASSOC-6419-VNM-VNBA Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,31 +163,42 @@ export interface MemberInstitution extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      complianceFacts: $ObjectMetadata.Link<ComplianceFact, true>;
-      subjectInstitutions: $ObjectMetadata.Link<IndustryRule, false>;
+      sourceConcept: $ObjectMetadata.Link<Assoc6419VnmVnbaConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'institutionId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ComplianceScore'
+       *   display name: 'CanonicalTargetId'
        */
-      complianceScore: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -201,39 +220,33 @@ export interface MemberInstitution extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'InstitutionId'
+       *   display name: 'MappingRelation'
        */
-      institutionId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'InstitutionName'
+       *   display name: 'OntologyVerificationState'
        */
-      institutionName: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'InstitutionType'
+       *   display name: 'RepositoryAnchorId'
        */
-      institutionType: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MembershipDate'
+       *   display name: 'TargetConceptCode'
        */
-      membershipDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MembershipStatus'
+       *   display name: 'TargetSchemeCode'
        */
-      membershipStatus: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'RuleId'
-       */
-      ruleId: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -247,21 +260,23 @@ export interface MemberInstitution extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.MemberInstitution';
+    rid: 'ri.Assoc6419VnmVnbaCrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'institutionId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const MemberInstitution = {
+export const Assoc6419VnmVnbaCrosswalkEdge = {
   type: 'object',
-  apiName: 'MemberInstitution',
+  apiName: 'Assoc6419VnmVnbaCrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'institutionId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.MemberInstitution',
+    rid: 'ri.Assoc6419VnmVnbaCrosswalkEdge',
   },
-} satisfies MemberInstitution & { internalDoNotUseMetadata: { rid: string } } as MemberInstitution;
+} satisfies Assoc6419VnmVnbaCrosswalkEdge & {
+  internalDoNotUseMetadata: { rid: string };
+} as Assoc6419VnmVnbaCrosswalkEdge;

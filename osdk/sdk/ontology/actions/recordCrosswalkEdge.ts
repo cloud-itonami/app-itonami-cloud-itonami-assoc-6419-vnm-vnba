@@ -8,20 +8,32 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace updateMemberStatus {
+export namespace recordCrosswalkEdge {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    complianceScore: {
-      displayName: 'ComplianceScore';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'double';
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    crosswalkEdgeId: {
+      displayName: 'CrosswalkEdgeId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -41,40 +53,34 @@ export namespace updateMemberStatus {
       nullable: false;
       type: 'string';
     };
-    institutionId: {
-      displayName: 'InstitutionId';
+    mappingRelation: {
+      displayName: 'MappingRelation';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    institutionName: {
-      displayName: 'InstitutionName';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    institutionType: {
-      displayName: 'InstitutionType';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    membershipDate: {
-      displayName: 'MembershipDate';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    membershipStatus: {
-      displayName: 'MembershipStatus';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    ruleId: {
-      displayName: 'RuleId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    targetConceptCode: {
+      displayName: 'TargetConceptCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    targetSchemeCode: {
+      displayName: 'TargetSchemeCode';
+      multiplicity: false;
+      nullable: false;
       type: 'string';
     };
     updatedAt: {
@@ -92,12 +98,16 @@ export namespace updateMemberStatus {
   };
 
   /**
-   * Changes the membership status of an institution (active, suspended, or revoked).
+   * Record a verified crosswalk edge from ASSOC-6419-VNM-VNBA.
    */
   export interface Params {
-    readonly complianceScore?: ActionParam.PrimitiveType<'double'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly conceptNodeId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly crosswalkEdgeId: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -105,17 +115,15 @@ export namespace updateMemberStatus {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly institutionId: ActionParam.PrimitiveType<'string'>;
+    readonly mappingRelation: ActionParam.PrimitiveType<'string'>;
 
-    readonly institutionName: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly institutionType: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly membershipDate: ActionParam.PrimitiveType<'timestamp'>;
+    readonly targetConceptCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly membershipStatus?: ActionParam.PrimitiveType<'string'> | null;
-
-    readonly ruleId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly targetSchemeCode: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,69 +133,70 @@ export namespace updateMemberStatus {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Changes the membership status of an institution (active, suspended, or revoked).
+     * Record a verified crosswalk edge from ASSOC-6419-VNM-VNBA.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: updateMemberStatus.Params,
+      args: recordCrosswalkEdge.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<updateMemberStatus.Params>,
+      args: ReadonlyArray<recordCrosswalkEdge.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Changes the membership status of an institution (active, suspended, or revoked).
+ * Record a verified crosswalk edge from ASSOC-6419-VNM-VNBA.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"double">} [complianceScore]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [conceptNodeId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} crosswalkEdgeId
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} institutionId
- * @param {ActionParam.PrimitiveType<"string">} institutionName
- * @param {ActionParam.PrimitiveType<"string">} institutionType
- * @param {ActionParam.PrimitiveType<"timestamp">} membershipDate
- * @param {ActionParam.PrimitiveType<"string">} [membershipStatus]
- * @param {ActionParam.PrimitiveType<"string">} [ruleId]
+ * @param {ActionParam.PrimitiveType<"string">} mappingRelation
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} targetConceptCode
+ * @param {ActionParam.PrimitiveType<"string">} targetSchemeCode
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface updateMemberStatus extends ActionDefinition<updateMemberStatus.Signatures> {
+export interface recordCrosswalkEdge extends ActionDefinition<recordCrosswalkEdge.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'updateMemberStatus';
-    description: 'Changes the membership status of an institution (active, suspended, or revoked).';
-    displayName: 'Update Member Status';
+    apiName: 'recordCrosswalkEdge';
+    description: 'Record a verified crosswalk edge from ASSOC-6419-VNM-VNBA.';
+    displayName: 'Record Crosswalk Edge';
     modifiedEntities: {
-      MemberInstitution: {
+      Assoc6419VnmVnbaCrosswalkEdge: {
         created: true;
         modified: false;
       };
     };
-    parameters: updateMemberStatus.ParamsDefinition;
-    rid: 'ri.action.update-member-status';
+    parameters: recordCrosswalkEdge.ParamsDefinition;
+    rid: 'ri.action.record-crosswalk-edge';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'update-member-status';
+    unsanitizedApiName: 'record-crosswalk-edge';
 
-    signatures: updateMemberStatus.Signatures;
+    signatures: recordCrosswalkEdge.Signatures;
   };
-  apiName: 'updateMemberStatus';
+  apiName: 'recordCrosswalkEdge';
   type: 'action';
-  unsanitizedApiName: 'update-member-status';
+  unsanitizedApiName: 'record-crosswalk-edge';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const updateMemberStatus: updateMemberStatus = {
-  apiName: 'updateMemberStatus',
+export const recordCrosswalkEdge: recordCrosswalkEdge = {
+  apiName: 'recordCrosswalkEdge',
   type: 'action',
-  unsanitizedApiName: 'update-member-status',
+  unsanitizedApiName: 'record-crosswalk-edge',
   osdkMetadata: $osdkMetadata,
 };
