@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { IndustryRule } from './IndustryRule.js';
+import type { Assoc6419VnmVnbaSchemeEntry } from './Assoc6419VnmVnbaSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,26 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace RuleRevision {
+export namespace Assoc6419VnmVnbaReceipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isSuperseded'
-    | 'revisionDate'
-    | 'revisionId'
-    | 'revisionNumber'
-    | 'revisionSummary'
-    | 'ruleId'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly parentRule: $SingleLinkAccessor<IndustryRule>;
+    readonly schemeEntry: $SingleLinkAccessor<Assoc6419VnmVnbaSchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -62,39 +70,39 @@ export namespace RuleRevision {
     /**
      *   property status: active
      *
-     *   display name: 'IsSuperseded'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isSuperseded: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RevisionDate'
+     *   display name: 'ReceiptId'
      */
-    readonly revisionDate: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'RevisionId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly revisionId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RevisionNumber'
+     *   display name: 'RootCid'
      */
-    readonly revisionNumber: $PropType['integer'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RevisionSummary'
+     *   display name: 'SchemeEntryId'
      */
-    readonly revisionSummary: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RuleId'
+     *   display name: 'StorageBackend'
      */
-    readonly ruleId: $PropType['string'] | undefined;
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,38 +115,44 @@ export namespace RuleRevision {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<RuleRevision, RuleRevision.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Assoc6419VnmVnbaReceipt, Assoc6419VnmVnbaReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RuleRevision.Props = keyof RuleRevision.Props,
-  > = $Osdk.Instance<RuleRevision, OPTIONS, K>;
+    K extends keyof Assoc6419VnmVnbaReceipt.Props = keyof Assoc6419VnmVnbaReceipt.Props,
+  > = $Osdk.Instance<Assoc6419VnmVnbaReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RuleRevision.Props = keyof RuleRevision.Props,
+    K extends keyof Assoc6419VnmVnbaReceipt.Props = keyof Assoc6419VnmVnbaReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface RuleRevision extends $ObjectTypeDefinition {
+export interface Assoc6419VnmVnbaReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'RuleRevision';
-  primaryKeyApiName: 'revisionId';
+  apiName: 'Assoc6419VnmVnbaReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: RuleRevision.ObjectSet;
-    props: RuleRevision.Props;
-    linksType: RuleRevision.Links;
-    strictProps: RuleRevision.StrictProps;
-    requiredProps: 'revisionId';
-    apiName: 'RuleRevision';
-    description: 'A specific revision or amendment to an industry rule, tracked for version history.';
-    displayName: 'Rule Revision';
+    objectSet: Assoc6419VnmVnbaReceipt.ObjectSet;
+    props: Assoc6419VnmVnbaReceipt.Props;
+    linksType: Assoc6419VnmVnbaReceipt.Links;
+    strictProps: Assoc6419VnmVnbaReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Assoc6419VnmVnbaReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ASSOC-6419-VNM-VNBA.';
+    displayName: 'ASSOC-6419-VNM-VNBA Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,18 +160,24 @@ export interface RuleRevision extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      parentRule: $ObjectMetadata.Link<IndustryRule, false>;
+      schemeEntry: $ObjectMetadata.Link<Assoc6419VnmVnbaSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'revisionId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,39 +205,39 @@ export interface RuleRevision extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsSuperseded'
+       *   display name: 'OntologyVerificationState'
        */
-      isSuperseded: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RevisionDate'
+       *   display name: 'ReceiptId'
        */
-      revisionDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RevisionId'
+       *   display name: 'RepositoryAnchorId'
        */
-      revisionId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RevisionNumber'
+       *   display name: 'RootCid'
        */
-      revisionNumber: $PropertyDef<'integer', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RevisionSummary'
+       *   display name: 'SchemeEntryId'
        */
-      revisionSummary: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RuleId'
+       *   display name: 'StorageBackend'
        */
-      ruleId: $PropertyDef<'string', 'nullable', 'single'>;
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,22 +250,28 @@ export interface RuleRevision extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.RuleRevision';
+    rid: 'ri.Assoc6419VnmVnbaReceipt';
     status: 'ACTIVE';
-    titleProperty: 'revisionId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const RuleRevision = {
+export const Assoc6419VnmVnbaReceipt = {
   type: 'object',
-  apiName: 'RuleRevision',
+  apiName: 'Assoc6419VnmVnbaReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'revisionId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.RuleRevision',
+    rid: 'ri.Assoc6419VnmVnbaReceipt',
   },
-} satisfies RuleRevision & { internalDoNotUseMetadata: { rid: string } } as RuleRevision;
+} satisfies Assoc6419VnmVnbaReceipt & { internalDoNotUseMetadata: { rid: string } } as Assoc6419VnmVnbaReceipt;

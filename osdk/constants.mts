@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-assoc-6419-vnm-vnba" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-assoc-64-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.vnbaindustryrulecatalog" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.assoc6419vnmvnba" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiAssoc6419VnmVn" as const;
-export const ONTOLOGY_DISPLAY_NAME = "VNBA Industry Rule Catalog" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for the Vietnam Banks Association (VNBA) industry self-regulatory rule catalog aligned to ISIC 6419, governing banking-sector compliance rules, member institutions, and audit-ledger facts." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/vnba-industry-rule-catalog-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ASSOC-6419-VNM-VNBA Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ASSOC-6419-VNM-VNBA: cloud-itonami-assoc-6419-vnm-vnba" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.ContentAddressedArtifact" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "assoc6419VnmVnbaToRepositoryAnchor",
+    "fromObject": "Assoc6419VnmVnbaSchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "assoc6419VnmVnbaToCanonicalParent",
+    "fromObject": "Assoc6419VnmVnbaSchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 2 as const;
+export const SDK_PACKAGE_NAME = "@itonami/assoc-6419-vnm-vnba-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,33 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "IndustryRule": "ruleId",
-  "MemberInstitution": "institutionId",
-  "ComplianceFact": "factId",
-  "AuditLedgerEntry": "ledgerEntryId",
-  "RegulatoryFramework": "frameworkId",
-  "RuleRevision": "revisionId"
+  "Assoc6419VnmVnbaSchemeEntry": "schemeEntryId",
+  "Assoc6419VnmVnbaConceptNode": "conceptNodeId",
+  "Assoc6419VnmVnbaCrosswalkEdge": "crosswalkEdgeId",
+  "Assoc6419VnmVnbaReceipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "register-industry-rule": {
-    "objectType": "IndustryRule",
-    "primaryKey": "ruleId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Assoc6419VnmVnbaSchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "verify-compliance-fact": {
-    "objectType": "ComplianceFact",
-    "primaryKey": "factId"
+  "register-concept-node": {
+    "objectType": "Assoc6419VnmVnbaConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "append-audit-ledger-entry": {
-    "objectType": "AuditLedgerEntry",
-    "primaryKey": "ledgerEntryId"
-  },
-  "update-member-status": {
-    "objectType": "MemberInstitution",
-    "primaryKey": "institutionId"
-  },
-  "publish-rule-revision": {
-    "objectType": "RuleRevision",
-    "primaryKey": "revisionId"
+  "record-crosswalk-edge": {
+    "objectType": "Assoc6419VnmVnbaCrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;
